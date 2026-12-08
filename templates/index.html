@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarGuard | AI Inspection</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101820;
+            color: #f5f7fa;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 760px;
+            margin: auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        header h1 {
+            color: #f5c542;
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #b8c4ce;
+        }
+
+        .panel {
+            background: #1b2835;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #344454;
+        }
+
+        .upload-box {
+            border: 2px dashed #718096;
+            border-radius: 12px;
+            padding: 35px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        input[type="file"] {
+            margin-top: 18px;
+            max-width: 100%;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 9px;
+            background: #f5c542;
+            color: #101820;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #ffd866;
+        }
+
+        .result {
+            margin-top: 28px;
+            padding: 22px;
+            border-radius: 12px;
+            background: #263747;
+            text-align: center;
+        }
+
+        .healthy {
+            color: #62d99a;
+        }
+
+        .defective {
+            color: #ff7777;
+        }
+
+        .error {
+            margin-top: 20px;
+            color: #ff9999;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #8c9aa7;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+
+        <header>
+            <h1>☀ SolarGuard</h1>
+            <p>AI-Powered Solar Cell Defect Classification</p>
+        </header>
+
+        <div class="panel">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="upload-box">
+                    <h3>Upload EL Image</h3>
+                    <p>Select a solar cell electroluminescence image.</p>
+
+                    <input
+                        type="file"
+                        name="image"
+                        accept=".png,.jpg,.jpeg,.bmp"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Analyze Solar Cell</button>
+
+            </form>
+
+            {% if error %}
+                <div class="error">{{ error }}</div>
+            {% endif %}
+
+            {% if prediction %}
+                <div class="result">
+
+                    <h2>Prediction Result</h2>
+
+                    <h1 class="{{ 'defective' if prediction == 'Defective' else 'healthy' }}">
+                        {{ prediction }}
+                    </h1>
+
+                    <p>
+                        Defect probability:
+                        <strong>{{ "%.2f"|format(probability * 100) }}%</strong>
+                    </p>
+
+                    <p>
+                        Classification threshold: {{ threshold }}
+                    </p>
+
+                </div>
+            {% endif %}
+
+        </div>
+
+        <footer>
+            SolarGuard V1 | MobileNetV2 | ELPV Dataset
+        </footer>
+
+    </div>
+</body>
+</html>
